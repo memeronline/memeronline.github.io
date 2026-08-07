@@ -349,16 +349,19 @@
     display: none !important;
   }
 
-  .title {
-    font-size: 0.7rem !important;
+  #specialTitle {
+    font-size: 0.4rem !important;
   }
 
   .window-body {
-    font-size: 1rem;
+    font-size: 0.5rem;
+  }
+  .title-bar-text {
+    font-size: .2rem;
   }
 
   #navbar > ul > li {
-    font-size: 0.7rem !important;
+    font-size: 0.5rem !important;
   }
 
   #flexDiv {
@@ -372,7 +375,8 @@
     gap: 2px;
   }
   #mainDiv {
-    padding-bottom: 2vh !important;
+    padding-bottom: 3vh !important;
+    font-size: 0.8rem !important;
   }
   #mainDiv::after {
     font-size: 0.8rem;
@@ -393,6 +397,13 @@
     display: none !important;
   }
 
+  .title {
+    font-size: 0.4rem !important;
+  }
+  .title > sup > img {
+    width: 0.5rem !important;
+  }
+
   footer {
     font-size: 0.5rem !important;
   }
@@ -401,7 +412,7 @@
     flex-direction: column !important;
   }
   #box > * > .text {
-    font-size: 1rem !important;
+    font-size: 0.5rem !important;
   }
 
   #games {
@@ -413,16 +424,21 @@
     font-size: 6rem !important;
   }
 
-  .title > sup > img {
+  #specialTitle > sub > img {
     width: 1rem !important;
   }
 
+  #statuscafe {
+    padding: 0 !important;
+    font-size: 0.5rem !important;
+  }
+
   #thoughtTabs > ul > li {
-    width: max-content !important;
+    width: min-content !important;
   }
   #thoughtTabs > ul > li > .buttons {
     width: max-content !important;
-    font-size: 0.8rem;
+    font-size: 50%;
   }
 }
 
@@ -531,10 +547,6 @@ a:hover {
   cursor: url(../assets/cursor.cur), auto;
 }
 
-nav {
-  display: block;
-}
-
 hr {
   background-image: url("/assets/mainAssets/divider.gif");
   background-size: auto 1em;
@@ -543,16 +555,24 @@ hr {
   border: none;
 }
 
-#navbar ul {
+#navbar {
+  height: auto;
   border: 2px outset rgb(67, 41, 82);
-  padding: 0.5em;
-  word-wrap: normal;
+  padding: 0.2em;
   font-size: 1em;
   background-color: rgb(70, 39, 95);
   display: flex;
-  margin: 0;
+}
+
+#navbar ul {
   list-style-type: none;
-  justify-content: space-evenly;
+  gap: 12px;
+  flex-direction: row;
+  display: inherit;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  margin: 8px;
 }
 
 #mainDiv {
@@ -684,7 +704,7 @@ hr {
 
 #IMPORTANTuPDATE > .text {
   line-height: 3rem !important;
-  font-size: .5rem !important;
+  font-size: 0.5rem !important;
 }
 
 #IMPORTANTuPDATE > .title {
