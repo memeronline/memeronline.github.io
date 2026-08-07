@@ -357,7 +357,7 @@
     font-size: 0.5rem;
   }
   .title-bar-text {
-    font-size: .2rem;
+    font-size: 0.2rem;
   }
 
   #navbar > ul > li {
@@ -557,8 +557,10 @@ hr {
 
 #navbar {
   height: auto;
+  width: 100%;
   border: 2px outset rgb(67, 41, 82);
   padding: 0.2em;
+  justify-content: center;
   font-size: 1em;
   background-color: rgb(70, 39, 95);
   display: flex;
@@ -567,11 +569,13 @@ hr {
 #navbar ul {
   list-style-type: none;
   gap: 12px;
+  width: 100%;
+  text-align: center !important;
   flex-direction: row;
   display: inherit;
+  justify-content: space-between !important;
   flex-wrap: wrap;
-  justify-content: center;
-  padding: 0;
+  padding: 0 10%;
   margin: 8px;
 }
 
