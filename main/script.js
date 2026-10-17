@@ -85,9 +85,7 @@ document.addEventListener("click", (e) => {
 // -----------------------------------------------------------------------------------------------
 for (let i = 0; i < tabXclass.length; i++) {
   tabXclass[i].addEventListener("click", (e) => {
-    console.log(
-      (tabXclass[i].parentElement.parentElement.style = "visibility: hidden;"),
-    );
+    console.log((tabXclass[i].parentElement.parentElement.style = "visibility: hidden;"));
   });
 }
 // -----------------------------------------------------------------------------------------------
@@ -169,12 +167,9 @@ container.addEventListener("click", (e) => {
   function changeStyle(mt) {
     switch (true) {
       case mt == "t1":
-        tab2.style =
-          "background-color: #1c6d62 !important; border: 2px outset #0a332a;";
-        tab1.style =
-          "background-color: #114740 !important; border: 2px outset #0a332a !important;";
-        tab3.style =
-          "background-color: #114740 !important; border: 2px outset #0a332a !important;";
+        tab2.style = "background-color: #1c6d62 !important; border: 2px outset #0a332a;";
+        tab1.style = "background-color: #114740 !important; border: 2px outset #0a332a !important;";
+        tab3.style = "background-color: #114740 !important; border: 2px outset #0a332a !important;";
         gaming.classList.remove("title");
         gaming.classList.remove("league");
         gaming.classList.add("titleStatus");
@@ -185,8 +180,7 @@ container.addEventListener("click", (e) => {
           "background-color: rgb(71, 59, 26) !important; border: 2px outset rgb(155, 106, 32) !important;";
         tab2.style =
           "background-color: rgb(71, 59, 26) !important; border: 2px outset rgb(155, 106, 32) !important;";
-        tab3.style =
-          "background-color: rgb(155, 121, 37); border: 2px outset rgb(155, 106, 32)";
+        tab3.style = "background-color: rgb(155, 121, 37); border: 2px outset rgb(155, 106, 32)";
         gaming.classList.remove("title");
         gaming.classList.remove("titleStatus");
         gaming.classList.add("league");
@@ -212,7 +206,18 @@ function switchTab(newTab) {
 }
 // -----------------------------------------------------------------------------------------------
 function alertLol() {
-  alert("Lol I'm not for hire I'm wayy too lazy");
+  const mainDiv = document.getElementById("mainDiv");
+  const mainDivEls = mainDiv.querySelectorAll("p");
+  XPExclem.pause()
+  XPExclem.currentTime = 0;
+  XPExclem.play();
+
+  mainDivEls.forEach((el) => {
+    console.log(el.attributes);
+    if (el.dataset.contact === "contact-info") { el.style.display = el.style.display === "none" ? "none" : "block"};
+
+    el.style.display = el.style.display === "none" ? "block" : "none";
+  });
 }
 // -----------------------------------------------------------------------------------------------
 function startMeow() {
@@ -265,27 +270,20 @@ function shittyRedirect() {
 
   (function wheee() {
     for (var i = 0; i < len; i++) {
-      spans[i].style.color =
-        "hsl(" + (angle + Math.floor(i * phaseJump * 0.8)) + ", 65%, 70%)";
+      spans[i].style.color = "hsl(" + (angle + Math.floor(i * phaseJump * 0.8)) + ", 65%, 70%)";
     }
     angle--;
     requestAnimationFrame(wheee);
   })();
 
-  document
-    .querySelector(".rainbowAllTheWay")
-    .innerHTML.addEventListener("click");
+  document.querySelector(".rainbowAllTheWay").innerHTML.addEventListener("click");
 })();
 
 function hideText(clickId) {
   // let objId = clickId.id
   console.log(clickId.parentElement.id);
-  let hidden = document.querySelector(
-    `#${clickId.parentElement.id} > div.text`,
-  ).style;
-  hidden.display == "block"
-    ? (hidden.display = "none")
-    : (hidden.display = "block");
+  let hidden = document.querySelector(`#${clickId.parentElement.id} > div.text`).style;
+  hidden.display == "block" ? (hidden.display = "none") : (hidden.display = "block");
 }
 
 function hueChange(hueNum) {

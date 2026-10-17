@@ -10,11 +10,14 @@
   --button-face: #dfdfdf;
   --button-shadow: #808080;
   --window-frame: #0a0a0a;
-  --dialog-blue: #808080; /*#000080*/
-  --dialog-blue-light: #0a0a0a; /*#1084d0*/
+  --dialog-blue: #808080;
+  /*#000080*/
+  --dialog-blue-light: #0a0a0a;
+  /*#1084d0*/
   --dialog-gray: #808080;
   --dialog-gray-light: #b5b5b5;
   --link-blue: #0000ff;
+  --window-background: #e3e3e3;
 
   /* Spacing */
   --element-spacing: 8px;
@@ -32,13 +35,9 @@
   --radio-left: calc(-1 * var(--radio-total-width-precalc));
   --radio-dot-width: 4px;
   --radio-dot-top: calc(var(--radio-width) / 2 - var(--radio-dot-width) / 2);
-  --radio-dot-left: calc(
-    -1 * (var(--radio-total-width-precalc)) + var(--radio-width) / 2 -
-      var(--radio-dot-width) / 2
-  );
+  --radio-dot-left: calc(-1 * (var(--radio-total-width-precalc)) + var(--radio-width) / 2 - var(--radio-dot-width) / 2);
 
-  --checkbox-total-width-precalc: var(--checkbox-width) +
-    var(--radio-label-spacing);
+  --checkbox-total-width-precalc: var(--checkbox-width) + var(--radio-label-spacing);
   --checkbox-total-width: calc(var(--checkbox-total-width-precalc));
   --checkbox-left: calc(-1 * var(--checkbox-total-width-precalc));
   --checkmark-width: 7px;
@@ -47,18 +46,13 @@
 
   /* Borders */
   --border-width: 1px;
-  --border-raised-outer:
-    inset -1px -1px var(--window-frame), inset 1px 1px var(--button-highlight);
-  --border-raised-inner:
-    inset -2px -2px var(--button-shadow), inset 2px 2px var(--button-face);
-  --border-sunken-outer:
-    inset -1px -1px var(--button-highlight), inset 1px 1px var(--window-frame);
-  --border-sunken-inner:
-    inset -2px -2px var(--button-face), inset 2px 2px var(--button-shadow);
+  --border-raised-outer: inset -1px -1px var(--window-frame), inset 1px 1px var(--button-highlight);
+  --border-raised-inner: inset -2px -2px var(--button-shadow), inset 2px 2px var(--button-face);
+  --border-sunken-outer: inset -1px -1px var(--button-highlight), inset 1px 1px var(--window-frame);
+  --border-sunken-inner: inset -2px -2px var(--button-face), inset 2px 2px var(--button-shadow);
 
   /* Window borders flip button-face and button-highlight */
-  --border-window-outer:
-    inset -1px -1px var(--window-frame), inset 1px 1px var(--button-face);
+  --border-window-outer: inset -1px -1px var(--window-frame), inset 1px 1px var(--button-face);
   --border-window-inner:
     inset -2px -2px var(--button-shadow), inset 2px 2px var(--button-highlight);
 
@@ -76,16 +70,12 @@
 .window {
   box-shadow: var(--border-window-outer), var(--border-window-inner);
   background: rgb(180, 111, 111);
-  font-size: 0.8vw;
+  font-size: 0.9em;
   padding: 3px;
 }
 
 .title-bar {
-  background: linear-gradient(
-    90deg,
-    var(--dialog-blue),
-    var(--dialog-blue-light)
-  );
+  background: linear-gradient(270deg, var(--dialog-blue), var(--dialog-blue-light));
   padding: 3px 2px 3px 3px;
   height: 1vw;
   display: flex;
@@ -94,11 +84,7 @@
 }
 
 .title-bar.inactive {
-  background: linear-gradient(
-    90deg,
-    var(--dialog-gray),
-    var(--dialog-gray-light)
-  );
+  background: linear-gradient(270deg, var(--dialog-gray), var(--dialog-gray-light));
 }
 
 .title-bar-text {
@@ -232,16 +218,12 @@
 
 .window {
   box-shadow: var(--border-window-outer), var(--border-window-inner);
-  background: #b8b8b8;
+  background: var(--window-background);
   padding: 3px;
 }
 
 .title-bar {
-  background: linear-gradient(
-    90deg,
-    var(--dialog-blue),
-    var(--dialog-blue-light)
-  );
+  background: linear-gradient(270deg, var(--dialog-blue), var(--dialog-blue-light));
   padding: 3px 2px 3px 3px;
   display: flex;
   justify-content: space-between;
@@ -249,11 +231,7 @@
 }
 
 .title-bar.inactive {
-  background: linear-gradient(
-    90deg,
-    var(--dialog-gray),
-    var(--dialog-gray-light)
-  );
+  background: linear-gradient(90deg, var(--dialog-gray), var(--dialog-gray-light));
 }
 
 .title-bar-text {
@@ -354,30 +332,48 @@
   }
 
   .window-body {
-    font-size: 0.5rem;
-  }
-  .title-bar-text {
-    font-size: 0.2rem;
+    font-size: 0.6rem;
+    padding: 0.2em;
   }
 
-  #navbar > ul > li {
-    font-size: 0.5rem !important;
+  .title-bar-text {
+    font-size: 1em;
+  }
+
+  #navbar {
+    height: auto;
+    width: 100% !important;
+    border: none !important;
+    padding: 0 !important;
+    justify-content: center;
+    font-size: 1rem;
+    background-color: rgb(70, 39, 95);
+    display: flex;
+  }
+
+  #navbar>ul>li {
+    font-size: 0.7rem !important;
   }
 
   #flexDiv {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+
     img {
       width: 2em;
       height: auto;
     }
+
     gap: 2px;
   }
+
   #mainDiv {
     padding-bottom: 3vh !important;
     font-size: 0.8rem !important;
+    width: 100% !important;
   }
+
   #mainDiv::after {
     font-size: 0.8rem;
     line-height: 1rem;
@@ -387,11 +383,13 @@
   .bars {
     font-size: 0.8em !important;
     line-height: 1rem;
+    padding-bottom: 2rem;
   }
 
-  .bars > img {
+  .bars>img {
     width: 1rem !important;
   }
+
   #leftBar,
   #rightBar {
     display: none !important;
@@ -400,7 +398,8 @@
   .title {
     font-size: 0.4rem !important;
   }
-  .title > sup > img {
+
+  .title>sup>img {
     width: 0.5rem !important;
   }
 
@@ -411,7 +410,8 @@
   #box {
     flex-direction: column !important;
   }
-  #box > * > .text {
+
+  #box>*>.text {
     font-size: 0.5rem !important;
   }
 
@@ -424,7 +424,7 @@
     font-size: 6rem !important;
   }
 
-  #specialTitle > sub > img {
+  #specialTitle>sub>img {
     width: 1rem !important;
   }
 
@@ -433,10 +433,11 @@
     font-size: 0.5rem !important;
   }
 
-  #thoughtTabs > ul > li {
+  #thoughtTabs>ul>li {
     width: min-content !important;
   }
-  #thoughtTabs > ul > li > .buttons {
+
+  #thoughtTabs>ul>li>.buttons {
     width: max-content !important;
     font-size: 50%;
   }
@@ -456,7 +457,7 @@ footer {
   border: #372449 2px groove;
 }
 
-footer > a {
+footer>a {
   background-color: #333333;
   padding: 3px;
   border: ridge 1px white;
@@ -467,7 +468,7 @@ hr {
   border-style: dashed;
 }
 
-#infSidebar > ul {
+#infSidebar>ul {
   padding: 10px;
   font-size: small;
   display: flex;
@@ -476,7 +477,7 @@ hr {
   justify-content: space-evenly;
 }
 
-#thoughtTabs > ul {
+#thoughtTabs>ul {
   padding: 10px;
   font-size: 1rem;
   display: flex;
@@ -525,7 +526,8 @@ body {
 
 .hide-scrollbar::-webkit-scrollbar {
   scrollbar-width: none;
-  display: none; /* For Chrome, Safari */
+  display: none;
+  /* For Chrome, Safari */
 }
 
 a {
@@ -558,10 +560,8 @@ hr {
 #navbar {
   height: auto;
   width: 100%;
-  border: 2px outset rgb(67, 41, 82);
-  padding: 0.2em;
   justify-content: center;
-  font-size: 1em;
+  font-size: 1rem;
   background-color: rgb(70, 39, 95);
   display: flex;
 }
@@ -570,11 +570,8 @@ hr {
   list-style-type: none;
   gap: 12px;
   width: 100%;
-  text-align: center !important;
-  flex-direction: row;
   display: inherit;
   justify-content: space-between !important;
-  flex-wrap: wrap;
   padding: 0 10%;
   margin: 8px;
 }
@@ -594,10 +591,12 @@ hr {
 
 #flexDiv {
   display: flex;
+
   img {
     width: 5rem;
     height: auto;
   }
+
   gap: 2px;
 }
 
@@ -630,10 +629,12 @@ hr {
 }
 
 .bars {
-  text-align: center;
-  font-size: 1.05rem;
+  font-size: 1.15em !important;
+  line-height: 1rem;
+  padding-bottom: 1rem;
 }
-.bars > img {
+
+.bars>img {
   width: 1rem !important;
 }
 
@@ -656,7 +657,7 @@ hr {
   padding-top: 20px;
 }
 
-#header > div {
+#header>div {
   margin-bottom: 50px;
 }
 
@@ -670,7 +671,7 @@ hr {
   flex-direction: column-reverse;
 }
 
-#stampMakerRef > .title {
+#stampMakerRef>.title {
   background-color: #8d1414;
   border-color: #a71f4c;
   padding: 0.3vw !important;
@@ -687,7 +688,7 @@ hr {
   flex-direction: column;
 }
 
-#stampMakerRef > .title {
+#stampMakerRef>.title {
   padding: 0.3vw !important;
   display: flex !important;
 }
@@ -706,12 +707,12 @@ hr {
   line-height: 1em !important;
 }
 
-#IMPORTANTuPDATE > .text {
+#IMPORTANTuPDATE>.text {
   line-height: 3rem !important;
   font-size: 0.5rem !important;
 }
 
-#IMPORTANTuPDATE > .title {
+#IMPORTANTuPDATE>.title {
   background-color: #04aa6d;
   border-color: #0d8147;
   font-weight: 600;
@@ -742,12 +743,11 @@ hr {
 }
 
 #webmaster {
-  color: white;
+  color: black;
   display: flex;
   flex-direction: column;
   width: 100%;
   background: url(../assets/mainAssets/flowerzdark.png);
-  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
   letter-spacing: 1px;
   font-weight: 100;
   padding-bottom: 20px;
@@ -781,7 +781,7 @@ hr {
   background-image: url(/assets/mainAssets/fourChanBg.png);
 }
 
-#memerButton > .title {
+#memerButton>.title {
   background-color: #0a332a;
   border-color: #263a32;
 }
@@ -797,6 +797,7 @@ hr {
   0% {
     transform: translateY(0);
   }
+
   100% {
     transform: translateY(-50%);
   }
@@ -811,11 +812,11 @@ hr {
   overflow: hidden;
 }
 
-#thoughtTabs > ul > li {
+#thoughtTabs>ul>li {
   height: auto;
 }
 
-#thoughtTabs > ul > li > a {
+#thoughtTabs>ul>li>a {
   font-size: 1em;
 }
 
@@ -839,9 +840,11 @@ hr {
   background-color: #3c5753;
   border: 4px dashed #263a32;
 }
+
 #statuscafe-username {
   margin-bottom: 0.5em;
 }
+
 #statuscafe-content {
   margin: 0 1em 0.5em 1em;
 }
